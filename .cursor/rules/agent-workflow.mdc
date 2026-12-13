@@ -1,0 +1,20 @@
+---
+description: Write code and give instructions; do not run commands
+alwaysApply: true
+---
+
+# Agent workflow
+
+Do not run terminals, servers, installs, Docker, browsers, or other commands unless the user explicitly asks.
+
+Write and edit code. Check for bugs by reading the code. Plan in chat when needed.
+
+When something must be run, give the exact commands for the user. Do not start those commands yourself.
+
+```text
+# ❌ BAD
+pip install ... && uvicorn app.main:app
+
+# ✅ GOOD
+From `backend/`: `uvicorn app.main:app --reload --port 8000`
+```
